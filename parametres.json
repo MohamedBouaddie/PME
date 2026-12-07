@@ -1,0 +1,13 @@
+{
+  "server_ip": "192.168.99.11",
+  "server_port": 5202,
+  "bridge_port": 5203,
+  "collector_port": 5205,
+  "device_id": "SW-L3-COEUR",
+  "interface_id": "FastEthernet0/2",
+  "link_capacity_mbps": 100,
+  "capture_max_age_s": 60,
+  "capture_max_interval_s": 120,
+  "device_name": "Multilayer Switch0",
+  "module_wait_s": 45
+}

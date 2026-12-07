@@ -1,0 +1,85 @@
+CE QUI EST MESURE
+
+Sondes UDP echo Laptop0 → Server1: RTT moyen/min/max/p95, variation des RTT,
+pertes des sondes, disponibilite du service test et debit applicatif des sondes.
+Fenetre glissante de 10 sondes; 1 depart/s si reponse rapide, attente max 3 s sinon.
+Ce RTT inclut le pont Windows et la simulation; ce n'est pas une latence LAN physique.
+
+Interface SW-L3-COEUR FastEthernet0/2, lecture automatique environ toutes les 30 s:
+RX/TX Mbps, paquets/s, occupation %, capacite, etat, erreurs et drops par intervalle.
+Les deltas utilisent les compteurs cumules et le temps reel entre captures.
+Les lignes "5 minute ... rate" ne servent pas au calcul des debits.
+Les compteurs bruts et sorties CLI sont conserves dans captures_auto.jsonl.
+
+CPU/RAM/TCP: commandes show processes, show memory et show tcp brief.
+Valeurs uniquement si le modele IOS fournit une sortie reconnue et valide.
+CPU et RAM concernent LE SWITCH surveille, pas Server1 ni votre PC Windows.
+Correction 1.1: CPU par show processes, confirme par la sortie de votre switch.
+Une valeur CPU 0% est conservee comme valeur affichee par le modele simule.
+Cela ne prouve pas une mesure de charge identique au materiel physique.
+show memory est refuse sur votre C3560 Packet Tracer: memory_pct reste vide.
+122880K/8184K dans show version decrit la capacite, pas la RAM utilisee/libre.
+Les valeurs Stacks dans show processes ne donnent pas la RAM totale utilisee.
+active_connections compte les sessions TCP ESTABLISHED du SWITCH lui-meme.
+Ce champ ne compte pas les connexions de tous les utilisateurs du reseau.
+active_sources et active_udp_flows concernent uniquement le service UDP test.
+
+CE QUE SIGNIFIENT LES PHASES
+
+normal, timeout et restore sont les phases choisies par l'operateur.
+status decrit chaque resultat observe: echo, path_timeout, bridge_timeout
+ou bridge_send_error. Une phase timeout peut contenir un echo: verifier la coupure.
+Le programme automatise les mesures; l'operateur garde la main sur shutdown/no shutdown.
+
+LES DEUX PORTS FastEthernet0/2
+
+SURVEILLANCE: Multilayer Switch0 / SW-L3-COEUR, MAC 0050.0FBC.2402.
+COUPURE: Switch0 / SW-ACC-SS, MAC 000B.BEC6.B602, port branche sur Server1.
+Le coeur peut rester up/up quand le port du serveur est coupe.
+
+CHAMPS VIDES ET FIABILITE
+
+Les ~30 premieres secondes de chaque phase n'ont qu'une capture d'interface:
+interface_rate_valid=0. Les ressources et l'etat peuvent deja etre renseignes.
+Une capture trop ancienne, un reset ou une incoherence invalident les deltas.
+Des compteurs qui restent figes malgre des echos declenchent un avertissement.
+CPU/RAM/TCP non implementes restent vides avec un quality_flags explicite.
+Un champ vide ne signifie jamais zero. Consulter METRIQUES.csv pour chaque colonne.
+
+Pour comparer les debits, garder interface_rate_valid=1; pour les statistiques
+sur 10 sondes, garder window_ready=1. Les fenetres successives se chevauchent.
+Les mesures d'interface repetees dans plusieurs lignes ne sont pas de nouvelles captures.
+
+DONNEES ET FICHIERS
+
+resultats/dataset_final.csv: unique dataset, separateur ;, UTF-8 avec BOM pour Excel.
+Premiere ligne: sep=; indique le separateur a Excel Windows lors de l'ouverture directe.
+Deuxieme ligne: noms des colonnes. Ensuite: mesures.
+Le fichier fourni contient sep=; et l'entete; aucune mesure n'a ete inventee.
+Chaque lancement ajoute une campagne et les trois phases sans effacer les precedentes.
+Les autres fichiers de resultats sont l'echange avec Packet Tracer et les preuves CLI.
+Ne pas modifier module_session.json a la main, ni ouvrir CSV dans Excel pendant collecte.
+
+Lecture par d'autres logiciels: ignorer la premiere ligne sep=;.
+Exemple pandas, si vous l'utilisez deja: read_csv(..., sep=';', skiprows=1).
+Le collecteur fourni sait ajouter des mesures aux anciens et nouveaux CSV du pack.
+Un ancien fichier sans sep=; est converti avec une sauvegarde .avant_sep.bak.
+
+NOMS ET IP
+
+Valeurs de la maquette inspectee: Server1=192.168.99.11; Server0=192.168.99.10.
+device_name est le nom affiche: Multilayer Switch0. device_id est le hostname: SW-L3-COEUR.
+Si vous avez renomme le coeur, adapter ces deux champs dans parametres.json.
+Si l'IP de Server1 a change, adapter server_ip ET SERVER_IP dans 02_LAPTOP0.py.
+Le module fourni reste limite a FastEthernet0/2.
+
+DIAGNOSTIC
+
+Pont absent: lancer 02_LAPTOP0.py; arreter un ancien pont qui utilise le port 5203.
+module_non_detecte: Start du module puis choisir le module_session.json du BON dossier.
+waiting_privileged: ouvrir le coeur, revenir a SW-L3-COEUR# avec enable/end.
+Aucune capture valide: regarder detail dans resultats/module_status.json.
+interface_non_relevee/ancienne: verifier le module et laisser CLI coeur libre.
+path_timeout en NORMAL: verifier serveur Run, IP, liens, VLAN, routage et ACL.
+bridge_timeout: probleme du pont local, exclu du calcul des pertes reseau.
+Erreur CSV autre schema: extraire ce pack dans un nouveau dossier.
