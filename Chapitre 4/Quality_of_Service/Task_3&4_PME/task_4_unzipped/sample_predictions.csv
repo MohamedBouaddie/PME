@@ -1,0 +1,8 @@
+timestamp,predicted_condition,confidence,horizon_minutes
+2026-11-15T08:00:00,normal,0.95,15
+2026-11-15T08:15:00,normal,0.91,15
+2026-11-15T08:30:00,high_congestion,0.82,15
+2026-11-15T08:45:00,high_congestion,0.30,15
+2026-11-15T09:00:00,severe_congestion,0.88,30
+2026-11-15T09:15:00,severe_congestion,0.93,30
+2026-11-15T09:30:00,high_congestion,0.79,15

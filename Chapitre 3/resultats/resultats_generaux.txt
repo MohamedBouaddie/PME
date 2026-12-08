@@ -1,0 +1,26 @@
+Chapitre 3
+
+Prédiction du débit réseau à t+1
+
+Modélisation, évaluation et guide de reproduction
+
+Version révisée du 8 décembre 2026
+
+1. Résultats vérifiés
+
+Le projet estime le débit Echo de la fenêtre suivante à partir de 18 mesures réseau présentes et retardées. Les 126 observations fournies sont réparties en entraînement, validation et test. Onze configurations ont été comparées. Huber_Linear conserve la plus faible MAE de validation, puis est réentraîné sur 105 observations.
+
+Évaluation	n	MAE (Mbps)	RMSE (Mbps)	R²
+Validation Huber	21	0.3134	0.7423	—
+Test Huber	21	0.4974	1.0914	0.4188
+Test persistance	21	0.4681	1.0803	0.4305
+Test stable, diagnostic	19	0.1943	0.3379	0.9419
+
+La persistance utilise le débit Echo à t comme prédiction à t+1. Sur le test global, son erreur moyenne est inférieure de 0,0293 Mbps à celle du modèle Huber. Les essais supplémentaires améliorent la comparaison et sa traçabilité, sans gain mesuré sur la performance globale du modèle retenu.
+
+Le sous-ensemble stable est défini après observation de la cible par |cible − débit Echo à t| ≤ 2 Mbps. Il sert à analyser les erreurs. Son score élevé porte sur 19 points et ne représente pas la performance sur l’ensemble du test.
+
+Lecture du dossier
+
+Détails complets dans Documentation_Projet_ML.txt.
+Le sous-ensemble stable est un diagnostic a posteriori.

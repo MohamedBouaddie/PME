@@ -1,0 +1,22 @@
+=== 1. DIMENSIONS DES JEUX DE DONNEES ===
+Train : (84, 18) | Validation : (21, 18) | Test : (21, 18)
+
+=== 2. SELECTION DU MODELE (TIMESERIES CV 5-FOLDS + VALIDATION) ===
+- ExtraTrees_L1            | TS-CV MAE: 0.7096 | Val MAE: 0.4858 | Val RMSE: 0.8110
+- RandomForest_L1          | TS-CV MAE: 0.8517 | Val MAE: 0.6160 | Val RMSE: 0.8158
+- GradientBoosting_Huber   | TS-CV MAE: 0.8718 | Val MAE: 0.6313 | Val RMSE: 0.8687
+- Huber_Linear             | TS-CV MAE: 0.7490 | Val MAE: 0.3134 | Val RMSE: 0.7423
+- Ridge_alpha_0.1          | TS-CV MAE: 0.7862 | Val MAE: 0.6018 | Val RMSE: 0.8157
+- Ridge_alpha_1            | TS-CV MAE: 0.7655 | Val MAE: 0.6037 | Val RMSE: 0.7982
+- Ridge_alpha_10           | TS-CV MAE: 0.7762 | Val MAE: 0.6497 | Val RMSE: 0.8350
+- Ridge_alpha_100          | TS-CV MAE: 0.9088 | Val MAE: 0.7790 | Val RMSE: 0.9240
+- Huber_alpha_0.01         | TS-CV MAE: 0.8850 | Val MAE: 0.3760 | Val RMSE: 0.7771
+- Huber_alpha_0.1          | TS-CV MAE: 0.7824 | Val MAE: 0.3550 | Val RMSE: 0.7477
+- Huber_alpha_10           | TS-CV MAE: 0.6845 | Val MAE: 0.3353 | Val RMSE: 0.7471
+
+=== 3. RESULTATS FINAUX SUR TEST ===
+Modele retenu               : Huber_Linear
+Train + Validation          : 105 observations (84 + 21)
+Test Global (n=21)         : MAE = 0.4974 | RMSE = 1.0914 | R2 = 0.4188
+Regime Stable (n=19/21)    : MAE = 0.1943 | RMSE = 0.3379 | R2 = 0.9419
+Référence persistance Test : MAE = 0.4681 | RMSE = 1.0803 | R2 = 0.4305

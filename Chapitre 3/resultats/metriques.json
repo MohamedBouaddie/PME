@@ -1,0 +1,13 @@
+{
+  "modele": "Huber_Linear",
+  "validation_mae": 0.31339694295169207,
+  "validation_rmse": 0.7422724898224146,
+  "test_mae": 0.49737054297957933,
+  "test_rmse": 1.0913602187531646,
+  "test_r2": 0.41876445507998217,
+  "stable_mae": 0.19431993125221833,
+  "stable_rmse": 0.3379384696099404,
+  "stable_r2": 0.9419324454433062,
+  "stable_n": 19,
+  "persistance_mae": 0.46811428571428576
+}

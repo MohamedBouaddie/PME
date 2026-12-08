@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Synthèse QoS avant / après</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #1b1b1b; }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  p.note { color: #555; font-size: 12px; margin-top: 0; max-width: 900px; }
+  div.zone { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+  th { background: #1f3d6b; color: #fff; padding: 8px 10px; text-align: left; }
+  td { border-bottom: 1px solid #dfe3e8; padding: 6px 10px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.scenario { font-weight: 600; }
+  tr.incomplet { background: #fff8e6; }
+  td.bon { background: #e3f4e6; color: #1c6b2a; font-weight: 600; text-align: right; }
+  td.mauvais { background: #fdeaea; color: #a12622; font-weight: 600; text-align: right; }
+  td.attention { background: #fff1d6; color: #8a5a00; font-weight: 600; }
+  tr:hover td { filter: brightness(0.97); }
+</style>
+<h1>Synthèse QoS — avant / après</h1>
+<p class="note">
+  Moyennes, médianes et dispersions calculées sur les runs <strong>ok</strong> uniquement
+  (une ligne du détail = une expérience). Les échecs sont comptés à part.
+  Delta = après − avant. Vert = amélioration, rouge = dégradation. Un écart nul reste sans couleur.
+  RTT P95 = moyenne des P95 par run. Le verdict repose sur le débit, la perte et la réussite des runs.
+</p>
+<div class="zone">
+<table>
+<thead><tr><th>Scénario</th><th>Phase</th><th>Profil QoS</th><th>Runs</th><th>OK</th><th>Réussite</th><th>Échecs</th><th>Débit offert</th><th>Débit moyen</th><th>Médiane</th><th>Min / max</th><th>Écart-type</th><th>Utilisation</th><th>Perte moyenne</th><th>Perte médiane</th><th>Perte min / max</th><th>RTT moyen</th><th>RTT médian</th><th>RTT P95</th><th>Disponibilité</th><th>Δ débit</th><th>Δ perte</th><th>Δ P95</th><th>p débit</th><th>p perte</th><th>p P95</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr class=''><td class='scenario'>FAIBLE</td><td>before</td><td>sans_qos</td><td class='num'>11</td><td class='num'>11</td><td class='num'>100.0 %</td><td class='bon'>0</td><td class='num'>0.225 Mbps</td><td class='num'>0.219 Mbps</td><td class='num'>0.224 Mbps</td><td class='num'>0.185 / 0.224</td><td class='num'>0.011 Mbps</td><td class='num'>97.3 %</td><td class='num'>1.21 %</td><td class='num'>0.00 %</td><td class='num'>0.00 % / 13.33 %</td><td class='num'>211 ms</td><td class='num'>128 ms</td><td class='num'>747 ms</td><td class='num'>98.79 %</td><td class=''>&mdash;</td><td class=''>&mdash;</td><td class=''>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class=''>&mdash;</td></tr>
+<tr class=''><td class='scenario'>FAIBLE</td><td>after</td><td>STANDARD</td><td class='num'>10</td><td class='num'>10</td><td class='num'>100.0 %</td><td class='bon'>0</td><td class='num'>0.225 Mbps</td><td class='num'>0.216 Mbps</td><td class='num'>0.222 Mbps</td><td class='num'>0.181 / 0.224</td><td class='num'>0.013 Mbps</td><td class='num'>96.0 %</td><td class='num'>2.00 %</td><td class='num'>0.00 %</td><td class='num'>0.00 % / 16.67 %</td><td class='num'>774 ms</td><td class='num'>708 ms</td><td class='num'>2157 ms</td><td class='num'>98.00 %</td><td class='mauvais'>-1.4 %</td><td class='mauvais'>+0.8 pt</td><td class='mauvais'>+1410 ms</td><td class='num'>0.1927</td><td class='num'>0.5247</td><td class='num'>0.0011</td><td class=''>neutre</td></tr>
+<tr class='incomplet'><td class='scenario'>MOYEN</td><td>before</td><td>sans_qos</td><td class='num'>10</td><td class='num'>7</td><td class='num'>70.0 %</td><td class='mauvais'>3</td><td class='num'>0.350 Mbps</td><td class='num'>0.306 Mbps</td><td class='num'>0.318 Mbps</td><td class='num'>0.258 / 0.346</td><td class='num'>0.030 Mbps</td><td class='num'>87.4 %</td><td class='num'>11.90 %</td><td class='num'>6.67 %</td><td class='num'>0.00 % / 23.33 %</td><td class='num'>820 ms</td><td class='num'>776 ms</td><td class='num'>1442 ms</td><td class='num'>88.10 %</td><td class=''>&mdash;</td><td class=''>&mdash;</td><td class=''>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class=''>&mdash;</td></tr>
+<tr class=''><td class='scenario'>MOYEN</td><td>after</td><td>PROTECT_CRITICAL</td><td class='num'>10</td><td class='num'>10</td><td class='num'>100.0 %</td><td class='bon'>0</td><td class='num'>0.350 Mbps</td><td class='num'>0.345 Mbps</td><td class='num'>0.347 Mbps</td><td class='num'>0.336 / 0.349</td><td class='num'>0.005 Mbps</td><td class='num'>98.6 %</td><td class='num'>0.00 %</td><td class='num'>0.00 %</td><td class='num'>0.00 % / 0.00 %</td><td class='num'>244 ms</td><td class='num'>244 ms</td><td class='num'>1063 ms</td><td class='num'>100.00 %</td><td class='bon'>+12.7 %</td><td class='bon'>-11.9 pt</td><td class='bon'>-379 ms</td><td class='num'>0.0020</td><td class='num'>0.0007</td><td class='num'>0.0136</td><td class='bon'>gain net</td></tr>
+<tr class=''><td class='scenario'>FORT</td><td>before</td><td>sans_qos</td><td class='num'>10</td><td class='num'>10</td><td class='num'>100.0 %</td><td class='bon'>0</td><td class='num'>0.400 Mbps</td><td class='num'>0.192 Mbps</td><td class='num'>0.184 Mbps</td><td class='num'>0.161 / 0.266</td><td class='num'>0.034 Mbps</td><td class='num'>48.0 %</td><td class='num'>43.67 %</td><td class='num'>45.00 %</td><td class='num'>26.67 % / 56.67 %</td><td class='num'>1684 ms</td><td class='num'>1777 ms</td><td class='num'>2454 ms</td><td class='num'>56.33 %</td><td class=''>&mdash;</td><td class=''>&mdash;</td><td class=''>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class=''>&mdash;</td></tr>
+<tr class='incomplet'><td class='scenario'>FORT</td><td>after</td><td>EMERGENCY</td><td class='num'>28</td><td class='num'>4</td><td class='num'>14.3 %</td><td class='mauvais'>24</td><td class='num'>0.400 Mbps</td><td class='num'>0.200 Mbps</td><td class='num'>0.199 Mbps</td><td class='num'>0.121 / 0.282</td><td class='num'>0.078 Mbps</td><td class='num'>50.0 %</td><td class='num'>20.83 %</td><td class='num'>5.00 %</td><td class='num'>0.00 % / 73.33 %</td><td class='num'>1788 ms</td><td class='num'>1229 ms</td><td class='num'>3144 ms</td><td class='num'>79.17 %</td><td class='bon'>+4.2 %</td><td class='bon'>-22.8 pt</td><td class='mauvais'>+690 ms</td><td class='num'>1.0000</td><td class='num'>0.1777</td><td class='num'>0.3736</td><td class='attention'>non concluant (echecs)</td></tr>
+</tbody>
+</table>
+</div>
+</html>
