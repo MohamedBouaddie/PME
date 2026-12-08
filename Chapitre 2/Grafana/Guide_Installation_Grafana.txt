@@ -1,0 +1,40 @@
+Grafana
+
+Démarrer Grafana
+
+Si http://localhost:3000 affiche déjà Grafana, passe à l’étape 3. Sinon, ouvre PowerShell dans le dossier principal de ton installation Grafana, celui qui contient bin, conf et public.
+
+.\bin\grafana.exe server
+
+Les versions disposant de grafana-server.exe se lancent avec la commande suivante depuis ce même dossier principal.
+
+.\bin\grafana-server.exe
+
+Laisse la fenêtre du serveur ouverte et utilise un deuxième PowerShell pour ouvrir le navigateur.
+
+Start-Process "http://localhost:3000"
+
+Connecte-toi avec ton compte Grafana. Pour une installation neuve utilisant les paramètres initiaux, le compte est admin et le mot de passe initial est admin. Termine la modification du mot de passe demandée par l’interface, puis utilise ton mot de passe actuel dans le script.
+
+Contrôler et préparer les resultats
+
+Contrôle | Résultat attendu
+Observations retenues | 126
+Observations par phase | 42 pour normal, timeout et restore
+Échos reçus | 42 en normal, 0 en timeout, 42 en restore
+Taux de réponse | 100 %, 0 %, 100 %
+Fenêtres complètes | 33 par phase, soit 99 au total
+Port du cœur | Actif dans les trois phases
+Validité des débits | Normal et restore à 0. Timeout à 0 sur 9 lignes puis à 1 sur 33 lignes.
+
+
+Résoudre les problèmes courants
+
+Message ou symptôme | Action utile
+Connexion à Grafana impossible | Ouvre localhost:3000 et vérifie la fenêtre du serveur ou le service Windows.
+HTTP 401 | Utilise le compte et le mot de passe actuels de Grafana.
+HTTP 403 | Utilise un compte administrateur de l’organisation pour créer la source.
+Le script retrouve un autre effectif | Vérifie que Prometheus utilise la base de l’extrait de 126 observations.
+No data sur les courbes | Rétablis la période du 5 décembre 2026 en UTC et vérifie Prometheus.
+Anciennes valeurs prolongées | Démarre Prometheus avec --query.lookback-delta=5s.
+Nom de source déjà utilisé avec un autre UID | Renomme cette source ou utilise l’import manuel avec la source existante.

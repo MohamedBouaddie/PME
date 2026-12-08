@@ -1,0 +1,12 @@
+{
+  "01_nombre_total": "sum(count_over_time(clinique_reponse[10m] @ 1796474460))",
+  "02_nombre_par_phase": "sum by (phase) (count_over_time(clinique_reponse[10m] @ 1796474460))",
+  "03_reponses_par_phase": "sum by (phase) (sum_over_time(clinique_reponse[10m] @ 1796474460))",
+  "04_taux_reponse": "100 * sum by (phase) (sum_over_time(clinique_reponse[10m] @ 1796474460)) / sum by (phase) (count_over_time(clinique_reponse[10m] @ 1796474460))",
+  "05_etat_sondes": "max by (phase) (clinique_reponse)",
+  "06_rtt_moyen": "max by (phase) (clinique_latency_avg_ms)",
+  "07_pertes": "max by (phase) (clinique_packet_loss_pct)",
+  "08_interface": "max by (phase) (clinique_interface_up)",
+  "09_validite_debits": "max by (phase) (clinique_interface_rate_valid)",
+  "10_fenetres_completes": "sum by (phase) (sum_over_time(clinique_window_ready[10m] @ 1796474460))"
+}

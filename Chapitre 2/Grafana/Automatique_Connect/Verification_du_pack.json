@@ -1,0 +1,32 @@
+{
+  "grafana_version_testee": "11.6.0",
+  "prometheus_version_testee": "3.16.0",
+  "installation_api_reussie": true,
+  "seconde_execution_sans_doublon": true,
+  "panneaux_verifies": 10,
+  "rendu_navigateur_verifie": "Firefox, dix panneaux avec donnees",
+  "erreurs_javascript": [],
+  "observations": 126,
+  "par_phase": {
+    "normal": 42,
+    "timeout": 42,
+    "restore": 42
+  },
+  "fenetres_completes": {
+    "normal": 33,
+    "timeout": 33,
+    "restore": 33
+  },
+  "interface_rate_valid": {
+    "normal": {
+      "0": 42
+    },
+    "timeout": {
+      "0": 9,
+      "1": 33
+    },
+    "restore": {
+      "0": 42
+    }
+  }
+}

@@ -1,0 +1,35 @@
+GRAFANA 
+
+
+Grafana utilise le port 3000, Prometheus le port 9090.
+
+DEMARRAGE RAPIDE
+
+1. Laisser Prometheus ouvert avec la base contenant les 126 observations.
+2. Démarrer Grafana et ouvrir http://localhost:3000.
+3. Terminer la connexion et utiliser le mot de passe actuel du compte Grafana.
+4. Ouvrir PowerShell dans ce dossier.
+
+FICHIERS A LIRE
+
+Guide_Installation_Grafana.pdf
+Procédure complète, préparation de Prometheus, démarrage de Grafana, installation
+automatique, connexion manuelle et dépannage.
+
+Explication_Dashboard_126.pdf
+Explication des dix panneaux, des requêtes PromQL, des métriques et des labels.
+
+dashboard_clinique_126.json
+Modèle importable dans Dashboards > New > Import.
+Sélectionner la source Prometheus quand Grafana le demande.
+
+DATES ET RESULTATS
+
+Le dashboard s'ouvre en UTC le 5 décembre 2026 de 12:33:30 à 12:41:00.
+126 observations, réparties en 42 par phase.
+84 echo et 42 path_timeout.
+Les cartes et tableaux de synthèse utilisent une lecture fixe à 12:41 UTC.
+Les courbes suivent la période choisie dans le dashboard.
+La source de données se nomme Clinique - Prometheus 126.
+
+La mesure historique est décrite comme un extrait équilibré de la campagne complète.

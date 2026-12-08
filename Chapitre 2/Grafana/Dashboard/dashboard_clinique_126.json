@@ -1,0 +1,1025 @@
+{
+  "id": null,
+  "uid": "clinique-126-historique",
+  "title": "Clinique - Historique des 126 observations",
+  "description": "Extrait équilibré de la campagne du 5 décembre 2026. 42 observations par phase, dont 84 echo et 42 path_timeout. Horodatages d’origine conservés. Les panneaux de synthèse sont fixés à 12:41 UTC et les courbes suivent la période choisie.",
+  "tags": [
+    "clinique",
+    "126-observations",
+    "historique"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 0,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "",
+  "time": {
+    "from": "2026-12-05T12:33:30Z",
+    "to": "2026-12-05T12:41:00Z"
+  },
+  "timepicker": {
+    "hidden": false
+  },
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Observations retenues",
+      "type": "stat",
+      "description": "Nombre de sondes présentes dans l'extrait historique. Le comptage porte sur les échantillons de clinique_reponse. Résultat vérifié 126.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time(clinique_reponse[10m] @ 1796474460))",
+          "legendFormat": "{{phase}}",
+          "format": "time_series",
+          "instant": true,
+          "range": false,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Observations par phase",
+      "type": "table",
+      "description": "42 observations pour chacune des phases normal, timeout et restore.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 7,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (phase) (count_over_time(clinique_reponse[10m] @ 1796474460))",
+          "legendFormat": "{{phase}}",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "phase": "Phase",
+              "Value": "Observations"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Échos reçus par phase",
+      "type": "table",
+      "description": "Les valeurs 1 de clinique_reponse sont additionnées. Résultats 42, 0 et 42.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 11,
+        "y": 0,
+        "w": 7,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (phase) (sum_over_time(clinique_reponse[10m] @ 1796474460))",
+          "legendFormat": "{{phase}}",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "phase": "Phase",
+              "Value": "Réponses"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Fenêtres complètes",
+      "type": "table",
+      "description": "33 fenêtres complètes par phase, soit 99 au total. Les neuf premières lignes de chaque phase initialisent la fenêtre de dix sondes.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (phase) (sum_over_time(clinique_window_ready[10m] @ 1796474460))",
+          "legendFormat": "{{phase}}",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "phase": "Phase",
+              "Value": "Fenêtres complètes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Taux de réponse par phase",
+      "type": "bargauge",
+      "description": "Échos reçus divisés par les tentatives de chaque phase. Résultats 100 %, 0 %, 100 %.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 8,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "100 * sum by (phase) (sum_over_time(clinique_reponse[10m] @ 1796474460)) / sum by (phase) (count_over_time(clinique_reponse[10m] @ 1796474460))",
+          "legendFormat": "{{phase}}",
+          "format": "time_series",
+          "instant": true,
+          "range": false,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 90
+              },
+              {
+                "color": "green",
+                "value": 99
+              }
+            ]
+          },
+          "min": 0,
+          "max": 100,
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "sizing": "auto",
+        "minVizHeight": 20,
+        "minVizWidth": 0,
+        "valueMode": "color"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Réponse du service UDP",
+      "type": "timeseries",
+      "description": "1 pour un écho valide et 0 pour une expiration. Les espaces entre les plages correspondent aux observations absentes de cet extrait.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 6,
+        "w": 16,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "max by (phase) (clinique_reponse)",
+          "legendFormat": "{{phase}}",
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
+            "pointSize": 3,
+            "spanNulls": false,
+            "insertNulls": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisBorderShow": false,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "min": 0,
+          "max": 1,
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "normal"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "timeout"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2495C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "restore"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "maxDataPoints": 5000,
+      "interval": "1s"
+    },
+    {
+      "id": 6,
+      "title": "RTT moyen de la fenêtre",
+      "type": "timeseries",
+      "description": "RTT moyen en millisecondes des réponses dans la fenêtre glissante. Les fenêtres initiales comportent moins de dix sondes. La coupure ne fournit aucun RTT.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "max by (phase) (clinique_latency_avg_ms)",
+          "legendFormat": "{{phase}}",
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
+            "pointSize": 3,
+            "spanNulls": false,
+            "insertNulls": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisBorderShow": false,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "normal"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "timeout"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2495C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "restore"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "maxDataPoints": 5000,
+      "interval": "1s"
+    },
+    {
+      "id": 7,
+      "title": "Pertes dans la fenêtre",
+      "type": "timeseries",
+      "description": "Pourcentage de path_timeout dans la fenêtre, hors erreurs du pont. Résultats 0 %, 100 %, 0 %.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "max by (phase) (clinique_packet_loss_pct)",
+          "legendFormat": "{{phase}}",
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "auto",
+            "pointSize": 3,
+            "spanNulls": false,
+            "insertNulls": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisBorderShow": false,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "min": 0,
+          "max": 100,
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "normal"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "timeout"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2495C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "restore"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "maxDataPoints": 5000,
+      "interval": "1s"
+    },
+    {
+      "id": 8,
+      "title": "Port Fa0/2 du cœur",
+      "type": "state-timeline",
+      "description": "Le port du cœur reste actif. La coupure est appliquée sur Fa0/2 de SW-ACC-SS, à l’extrémité serveur.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "max by (phase) (clinique_interface_up)",
+          "legendFormat": "{{phase}}",
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Inactif",
+                  "color": "red",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Actif",
+                  "color": "green",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "lineWidth": 0,
+            "fillOpacity": 75,
+            "spanNulls": false,
+            "insertNulls": false,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "auto",
+        "mergeValues": true,
+        "alignValue": "center",
+        "rowHeight": 0.8,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "maxDataPoints": 5000,
+      "interval": "1s"
+    },
+    {
+      "id": 9,
+      "title": "Validité des débits interface",
+      "type": "state-timeline",
+      "description": "Indicateur du collecteur. Normal et restore ont 42 valeurs 0 chacun. Timeout comporte 9 valeurs 0 puis 33 valeurs 1. Le statut décrit les critères de calcul des taux.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS_126}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 21,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS_126}"
+          },
+          "editorMode": "code",
+          "expr": "max by (phase) (clinique_interface_rate_valid)",
+          "legendFormat": "{{phase}}",
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "interval": "1s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "À vérifier",
+                  "color": "orange",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Valide",
+                  "color": "green",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "lineWidth": 0,
+            "fillOpacity": 75,
+            "spanNulls": false,
+            "insertNulls": false,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showValue": "auto",
+        "mergeValues": true,
+        "alignValue": "center",
+        "rowHeight": 0.8,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "maxDataPoints": 5000,
+      "interval": "1s"
+    }
+  ],
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS_126",
+      "label": "Prometheus de la clinique",
+      "description": "Serveur contenant les 126 observations",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "10.0.0"
+    },
+    {
+      "type": "datasource",
+      "id": "prometheus",
+      "name": "Prometheus",
+      "version": "1.0.0"
+    }
+  ]
+}

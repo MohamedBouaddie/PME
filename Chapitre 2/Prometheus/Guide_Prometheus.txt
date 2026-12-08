@@ -1,0 +1,93 @@
+PROMETHEUS 
+
+
+2. Préparer le dossier
+
+Décompresser Prometheus_126.zip.
+Placer prometheus.exe et promtool.exe dans le dossier Principal, à côté de
+prometheus_126.yml, csv_vers_openmetrics.py et dataset_final_126.csv.
+Utiliser les deux exécutables de la même distribution Prometheus.
+
+Ouvrir PowerShell dans ce dossier.
+
+Cree le fichier prometheus_126.yml : 
+execute dans powershell au fichier de Prometheus : 
+
+@'
+global:
+  scrape_interval: 15s
+
+scrape_configs: []
+'@ | Set-Content -Path ".\prometheus_126.yml" -Encoding ascii
+
+
+puis verifier : 
+Get-Content .\prometheus_126.yml
+
+
+3. Conversion et import
+
+python .\csv_vers_openmetrics_126.py --csv .\dataset_final_126.csv --sortie .\clinique_126.openmetrics
+
+.\promtool.exe check config .\prometheus_126.yml
+
+$base126 = ".\data_126_" + (Get-Date -Format "yyyyMMdd_HHmmss")
+.\promtool.exe tsdb create-blocks-from openmetrics .\clinique_126.openmetrics $base126
+
+La commande d’import doit afficher un tableau de blocs créés.
+Le nom horodaté réserve une base distincte pour cette importation.
+
+4. Démarrer Prometheus sur 9090
+
+Dans le même PowerShell, après l’import
+
+.\prometheus.exe --config.file=.\prometheus_126.yml --storage.tsdb.path=$base126 --web.listen-address=127.0.0.1:9090 --storage.tsdb.retention.time=365d --query.lookback-delta=5s
+
+Laisser cette fenêtre ouverte.
+Attendre le message Server is ready to receive web requests.
+
+5. Choisir la période des graphiques
+
+Dans Prometheus, ouvrir l’éditeur de requêtes puis choisir Graph.
+Sélectionner le 5 décembre 2026 de 12:33:30 à 12:41:00 en UTC.
+Avec l’affichage du navigateur en heure du Maroc à cette date, cela correspond
+au 5 décembre 2026 de 13:33:30 à 13:41:00.
+Choisir une résolution ou un pas de 1 seconde si ce réglage est disponible.
+
+
+6. RESULTAT
+
+Première capture — TABLE, nombre total
+sum(count_over_time(clinique_reponse[10m] @ 1796474460))
+Résultat 126.
+
+Deuxième capture — TABLE, nombre par phase
+sum by (phase) (count_over_time(clinique_reponse[10m] @ 1796474460))
+Résultats normal 42, timeout 42, restore 42.
+
+Troisième capture — TABLE, taux de réponse par phase
+100 * sum by (phase) (sum_over_time(clinique_reponse[10m] @ 1796474460)) / sum by (phase) (count_over_time(clinique_reponse[10m] @ 1796474460))
+Résultats normal 100, timeout 0, restore 100.
+
+Quatrième capture — GRAPH, résultat des sondes
+max by (phase) (clinique_reponse)
+Valeurs 1 en normal, 0 pendant la coupure, 1 après rétablissement.
+
+Cinquième capture — GRAPH, RTT moyen
+max by (phase) (clinique_latency_avg_ms)
+Unité millisecondes. Chaque valeur décrit la moyenne de la fenêtre du CSV.
+Les expirations de la phase de coupure ne disposent pas de RTT.
+
+Sixième capture — GRAPH, pertes
+max by (phase) (clinique_packet_loss_pct)
+Valeurs 0 % en normal, 100 % pendant la coupure, 0 % après rétablissement.
+
+7. Comprendre les résultats
+
+L’extrait contient 84 echo et 42 path_timeout.
+Les phases sont équilibrées volontairement à 42 observations chacune.
+Le taux de réponse par phase exprime le nombre d’échos divisé par le nombre de tentatives de la phase.
+
+L’interface suivie est Fa0/2 du cœur. La coupure a été appliquée sur Fa0/2 de SW-ACC-SS,
+relié à Server1. L’état actif du port du cœur peut donc coexister avec l’absence de réponse du serveur.
+

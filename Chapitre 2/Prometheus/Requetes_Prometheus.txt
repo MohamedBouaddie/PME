@@ -1,0 +1,39 @@
+01_nombre_total
+TABLE — Effectif de l’extrait, résultat 126.
+sum(count_over_time(clinique_reponse[10m] @ 1796474460))
+
+02_nombre_par_phase
+TABLE — Résultat 42 par phase.
+sum by (phase) (count_over_time(clinique_reponse[10m] @ 1796474460))
+
+03_reponses_par_phase
+TABLE — Normal 42, coupure 0, rétablissement 42.
+sum by (phase) (sum_over_time(clinique_reponse[10m] @ 1796474460))
+
+04_taux_reponse
+TABLE — Taux de réponse par phase, 100 %, 0 %, 100 %.
+100 * sum by (phase) (sum_over_time(clinique_reponse[10m] @ 1796474460)) / sum by (phase) (count_over_time(clinique_reponse[10m] @ 1796474460))
+
+05_etat_sondes
+GRAPH — État applicatif, 1 pour echo et 0 pour expiration.
+max by (phase) (clinique_reponse)
+
+06_rtt_moyen
+GRAPH — RTT moyen de la fenêtre glissante en millisecondes. Les fenêtres initiales ont moins de dix sondes.
+max by (phase) (clinique_latency_avg_ms)
+
+07_pertes
+GRAPH — Pertes calculées dans la fenêtre glissante, en pourcentage.
+max by (phase) (clinique_packet_loss_pct)
+
+08_interface
+GRAPH — État du port Fa0/2 du cœur. Il reste actif quand le port du serveur sur le switch d’accès est coupé.
+max by (phase) (clinique_interface_up)
+
+09_validite_debits
+GRAPH — Validité des débits interface, 0 dans cet extrait.
+max by (phase) (clinique_interface_rate_valid)
+
+10_fenetres_completes
+TABLE — 33 fenêtres complètes par phase, soit 99 au total.
+sum by (phase) (sum_over_time(clinique_window_ready[10m] @ 1796474460))

@@ -1,0 +1,185 @@
+Lire le dashboard de la clinique
+
+Panneaux, requêtes et métriques
+
+Le dashboard présente un extrait équilibré de la campagne du 5 décembre 2026. Il contient 42 observations de fonctionnement normal, 42 de coupure et 42 de rétablissement. Les valeurs et les horodatages du CSV sont conservés.
+
+Phase | Signification | Résultat applicatif
+normal | Server1 est raccordé. | 42 échos reçus
+timeout | La liaison de Server1 est coupée. | 42 expirations
+restore | La liaison est rétablie. | 42 échos reçus
+
+Repérer les panneaux
+
+La première ligne présente le volume et la préparation des données. La ligne suivante associe le taux de réponse à l’évolution de l’état du service. Le centre présente les délais et les pertes. La dernière ligne décrit le port surveillé et la validité des débits.
+
+Deux lectures temporelles
+
+Les panneaux de synthèse sont fixés au 5 décembre 2026 à 12:41 UTC par le modificateur @ 1796474460. La fenêtre [10m] couvre les trois plages retenues. Les graphiques suivent la période sélectionnée dans Grafana.
+
+Les espaces entre les plages correspondent aux observations absentes de l’extrait. Le réglage lookback-delta=5s limite le maintien d’un ancien échantillon. Les points affichés par Grafana sont issus de réévaluations régulières des requêtes. Le comptage des observations repose sur count_over_time.
+
+Les 126 lignes comprennent 84 echo et 42 path_timeout. Les fenêtres complètes sont au nombre de 99, car les neuf premières lignes de chaque phase initialisent une fenêtre de dix sondes.
+
+1. Observations retenues
+
+Carte numérique · 126
+
+sum(count_over_time(clinique_reponse[10m] @ 1796474460))
+
+Métrique utilisée
+clinique_reponse depuis status.
+
+count_over_time compte les échantillons, y compris ceux dont la valeur vaut 0. sum additionne les séries des trois phases.
+
+Ce panneau vérifie l’effectif du fichier importé.
+
+2. Observations par phase
+
+Tableau · normal 42, timeout 42, restore 42
+
+sum by (phase) (
+  count_over_time(clinique_reponse[10m] @ 1796474460)
+)
+
+Métrique utilisée
+clinique_reponse et le label phase.
+
+sum by (phase) regroupe le comptage selon la phase et conserve une ligne par phase.
+
+Ce panneau montre la règle de sélection équilibrée des observations.
+
+3. Échos reçus par phase
+
+Tableau · normal 42, timeout 0, restore 42
+
+sum by (phase) (
+  sum_over_time(clinique_reponse[10m] @ 1796474460)
+)
+
+Métrique utilisée
+clinique_reponse, avec 1 pour echo et 0 pour une expiration.
+
+sum_over_time additionne les valeurs des échantillons. Les zéros de la coupure contribuent au comptage des tentatives, tandis que leur somme reste nulle.
+
+La colonne indique les réponses reçues, avec 84 réponses au total.
+
+4. Taux de réponse par phase
+
+Barres horizontales · 100 %, 0 %, 100 %
+
+100 *
+sum by (phase) (
+  sum_over_time(clinique_reponse[10m] @ 1796474460)
+) /
+sum by (phase) (
+  count_over_time(clinique_reponse[10m] @ 1796474460)
+)
+
+Métrique utilisée
+Somme et nombre d’échantillons de clinique_reponse.
+
+Le numérateur compte les échos. Le dénominateur compte les tentatives. La multiplication par 100 exprime le résultat en pourcentage.
+
+
+5. Réponse du service UDP
+
+Courbes par phase · 1 en normal, 0 en timeout, 1 en restore
+
+max by (phase) (clinique_reponse)
+
+Métrique utilisée
+clinique_reponse depuis status.
+
+max by (phase) simplifie les labels affichés et conserve une courbe par phase. Cet extrait comporte une campagne et un run_id par phase.
+
+La perte des échos pendant la coupure, puis leur retour, illustre l’indisponibilité et le rétablissement du service.
+
+6. RTT moyen de la fenêtre
+
+Courbes en millisecondes · Valeurs variables dans normal et restore.
+
+max by (phase) (clinique_latency_avg_ms)
+
+Métrique utilisée
+clinique_latency_avg_ms depuis latency_avg_ms.
+
+La métrique représente la moyenne des RTT valides dans la fenêtre glissante de la ligne CSV. Les fenêtres initiales comportent moins de dix sondes.
+
+Le RTT est absent pendant timeout, puisque l’aller-retour complet n’a pas été mesuré. Les unités sont déjà des millisecondes.
+
+7. Pertes dans la fenêtre
+
+Courbes en pourcentage · 0 %, 100 %, 0 %
+
+max by (phase) (clinique_packet_loss_pct)
+
+Métrique utilisée
+clinique_packet_loss_pct depuis packet_loss_pct.
+
+La colonne CSV calcule la proportion de path_timeout dans la fenêtre, hors erreurs du pont. La requête conserve une courbe par phase.
+
+Les pertes décrivent le service de test UDP mesuré sur le trajet Laptop0 - Server1.
+
+8. Port Fa0/2 du cœur
+
+Chronologie d’état · Actif dans les trois phases.
+
+max by (phase) (clinique_interface_up)
+
+Métrique utilisée
+clinique_interface_up depuis interface_up.
+
+La valeur 1 signifie que le port surveillé sur le cœur est actif. Les échantillons proviennent des captures CLI associées aux sondes.
+
+Le port coupé est Fa0/2 sur SW-ACC-SS. Le port du même numéro sur le cœur relie les commutateurs et peut rester actif.
+
+9. Validité des débits interface
+
+Chronologie de qualité · 0 en normal et restore ; 0 puis 1 en timeout.
+
+max by (phase) (clinique_interface_rate_valid)
+
+Métrique utilisée
+clinique_interface_rate_valid depuis interface_rate_valid.
+
+La valeur 0 indique que les taux d’interface demandent une vérification. La valeur 1 correspond à des taux validés par le collecteur.
+
+La phase timeout contient neuf valeurs 0 puis 33 valeurs 1. Normal et restore contiennent 42 valeurs 0 chacun. Cet indicateur décrit les critères du collecteur pour calculer les taux. Le constat de compteurs figés pendant les échos justifie de contrôler les débits avant leur interprétation.
+
+10. Fenêtres complètes
+
+Tableau · 33 par phase, soit 99.
+
+sum by (phase) (
+  sum_over_time(clinique_window_ready[10m] @ 1796474460)
+)
+
+Métrique utilisée
+clinique_window_ready depuis window_ready.
+
+sum_over_time additionne les valeurs 1 des fenêtres complètes. Dans chaque phase, 42 observations moins 9 lignes d’initialisation donnent 33 fenêtres complètes.
+
+Les 126 lignes restent présentes dans le fichier. Une préparation IA peut appliquer d’autres règles avec des retards et une cible future.
+
+Lire une ligne de métrique
+
+Une ligne OpenMetrics associe un nom de métrique, des labels, une valeur numérique et un horodatage. Voici une forme abrégée, avec le seul label phase. Le fichier fourni contient également les labels décrits ci-dessous.
+
+clinique_reponse{phase="normal"} 1 1796474018.513
+
+Élément | Lecture
+clinique_reponse | Résultat de la sonde applicative.
+phase="normal" | Échantillon appartenant à la phase normale.
+1 | Un écho valide a été reçu.
+1796474018.513 | 5 décembre 2026 à 12:33:38.513 UTC, en secondes Unix.
+
+Les labels du fichier
+
+Label | Information
+campaign_id | Identifiant commun à la campagne source.
+phase | normal, timeout ou restore.
+run_id | Identifiant de l’exécution de la phase.
+device_id | Équipement supervisé, SW-L3-COEUR.
+interface_id | Port supervisé, FastEthernet0/2.
+destination_ip | Serveur sondé, 192.168.99.11.

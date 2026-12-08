@@ -1,0 +1,70 @@
+GRAFANA - 126 OBSERVATIONS DE LA CLINIQUE
+
+Ce pack est prévu pour Grafana et Prometheus sur le même PC Windows.
+Grafana utilise le port 3000, Prometheus le port 9090.
+
+DEMARRAGE RAPIDE
+
+1. Laisser Prometheus ouvert avec la base contenant les 126 observations.
+2. Démarrer Grafana et ouvrir http://localhost:3000.
+3. Terminer la connexion et utiliser le mot de passe actuel du compte Grafana.
+4. Ouvrir PowerShell dans ce dossier.
+5. Exécuter
+
+python .\installer_grafana_126.py
+
+Le script demande le mot de passe, configure la source Prometheus, vérifie les données,
+crée le dashboard puis ouvre le navigateur.
+Le même UID est réutilisé lors d'une seconde exécution.
+
+Pour un autre nom de compte
+
+python .\installer_grafana_126.py --utilisateur mon_compte
+
+Pour préciser les URL
+
+python .\installer_grafana_126.py --grafana-url http://localhost:3000 --prometheus-url http://localhost:9090
+
+Les variables d'environnement GRAFANA_PASSWORD ou GRAFANA_TOKEN sont acceptées
+pour un usage automatisé. Le script demande le mot de passe si elles sont absentes.
+
+FICHIERS A LIRE
+
+Guide_Installation_Grafana.pdf
+Procédure complète, préparation de Prometheus, démarrage de Grafana, installation
+automatique, connexion manuelle et dépannage.
+
+Explication_Dashboard_126.pdf
+Explication des dix panneaux, des requêtes PromQL, des métriques et des labels.
+
+dashboard_clinique_126.json
+Modèle importable dans Dashboards > New > Import.
+Sélectionner la source Prometheus quand Grafana le demande.
+
+Prometheus_source/
+Fichiers de l'extrait et configuration pour alimenter Prometheus.
+Les exécutables des applications proviennent de leurs installations respectives.
+
+DATES ET RESULTATS
+
+Le dashboard s'ouvre en UTC le 5 décembre 2026 de 12:33:30 à 12:41:00.
+126 observations, réparties en 42 par phase.
+84 echo et 42 path_timeout.
+Les cartes et tableaux de synthèse utilisent une lecture fixe à 12:41 UTC.
+Les courbes suivent la période choisie dans le dashboard.
+La source de données se nomme Clinique - Prometheus 126.
+
+La mesure historique est décrite comme un extrait équilibré de la campagne complète.
+Les 99 fenêtres complètes correspondent aux 126 lignes après initialisation
+de neuf sondes par phase.
+
+QUALITE DES DEBITS
+
+interface_rate_valid vaut 0 sur les 42 lignes normales et les 42 lignes restore.
+Dans timeout, les neuf premières lignes valent 0 puis les 33 suivantes valent 1.
+Le dashboard et les guides reprennent ces valeurs du collecteur.
+
+VALIDATION
+
+Installation, seconde execution et dix requetes testees avec Grafana 11.6.0
+et Prometheus 3.16.0. Le rendu des dix panneaux a ete verifie dans Firefox.

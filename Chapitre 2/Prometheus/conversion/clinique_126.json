@@ -1,0 +1,13 @@
+{
+  "lignes": 126,
+  "phases": {
+    "normal": 42,
+    "timeout": 42,
+    "restore": 42
+  },
+  "debut_ms": 1796474018513,
+  "fin_ms": 1796474458385,
+  "series": 65,
+  "echantillons": 2728,
+  "sha256_csv": "7d78089007f2710f64a858848276ee7378d4e1d84c89cab438a6d7648cf12aff"
+}
