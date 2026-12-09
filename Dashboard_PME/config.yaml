@@ -1,0 +1,25 @@
+data:
+  raw_dir: data/raw
+  sample_dir: data/sample
+  processed_dir: data/processed
+  database: data/processed/network.db
+model:
+  path: models/modele_final.pkl
+  card: models/model_card.json
+network:
+  link_capacity_mbps: 4.0
+  queue_packets: 32
+  packet_bytes: 1200
+  scenario_block_windows: 4
+  scenario_repeats: 2
+  availability_loss_max_pct: 50
+alerts:
+  utilization_pct:   {warning: 75, critical: 90}
+  rtt_mean_ms:       {warning: 5,  critical: 30}
+  packet_loss_pct:   {warning: 1,  critical: 10}
+prometheus:
+  enabled: false
+  url: http://127.0.0.1:9091
+dashboard:
+  refresh_seconds: 30
+  language: fr

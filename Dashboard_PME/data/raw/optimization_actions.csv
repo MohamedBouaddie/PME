@@ -1,0 +1,25 @@
+timestamp,condition,predicted_echo_mbps,policy_id,qos_class,bandwidth_limit_pct,applied,reason
+2026-12-01T22:25:56.269+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:26:29.844+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:27:03.585+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:27:37.477+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:28:10.531+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:28:44.251+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:29:18.413+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:29:51.381+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:30:25.106+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:30:59.613+00:00,high_congestion,,PROTECT_CRITICAL,AF31,5.0,True,Profil PROTECT_CRITICAL appliqué (scénario moyen).
+2026-12-01T22:57:34.434+00:00,severe_congestion,,EMERGENCY,EF,5.0,True,Profil EMERGENCY appliqué (scénario fort).
+2026-12-01T23:00:47.857+00:00,severe_congestion,,EMERGENCY,EF,5.0,True,Profil EMERGENCY appliqué (scénario fort).
+2026-12-01T23:01:49.110+00:00,severe_congestion,,EMERGENCY,EF,5.0,True,Profil EMERGENCY appliqué (scénario fort).
+2026-12-02T01:09:21.245+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:09:55.955+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:10:30.620+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:11:05.246+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:11:39.034+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:12:14.017+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:12:48.859+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:13:23.897+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:14:27.255+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:15:01.467+00:00,normal,,STANDARD,BE,10.0,True,Profil STANDARD appliqué (scénario faible).
+2026-12-02T01:52:10.036+00:00,severe_congestion,,EMERGENCY,EF,5.0,True,Profil EMERGENCY appliqué (scénario fort).

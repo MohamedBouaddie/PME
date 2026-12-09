@@ -1,0 +1,18 @@
+MODELE RETENU : Random Forest Regressor
+
+Parametres :
+- n_estimators = 100
+- max_depth = None
+- min_samples_leaf = 1
+- random_state = 42
+
+RESULTATS SUR VALIDATION :
+MAE = 0.6454
+RMSE = 0.8485
+
+RESULTATS SUR TEST :
+MAE = 0.8090
+RMSE = 1.1198
+
+MODELE SAUVEGARDE :
+modele_final.pkl

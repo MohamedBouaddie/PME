@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dashboard-projet-reseaux"
+version = "0.1.0"
+description = "Monitoring and decision-support dashboard for the PME clinic network (INDIA, ENSAM Rabat)."
+readme = "README.md"
+requires-python = ">=3.14"
+
+# Runtime dependencies stay in requirements.txt. Install the package with
+#   uv pip install -e .
+# This makes the ``src`` package importable from the pages and the scripts,
+# so no file needs a ``sys.path`` change.
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "C4", "RUF"]
+ignore = [
+    "RUF001",  # ambiguous unicode: the French UI and math text use × and − on purpose
+    "RUF002",
+    "RUF003",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

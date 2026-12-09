@@ -1,0 +1,5 @@
+# Development and test dependencies.
+# Install this file to run the tests and the linter.
+-r requirements.txt
+pytest
+ruff

@@ -1,0 +1,42 @@
+{
+  "model_type": "RandomForestRegressor",
+  "library": "scikit-learn",
+  "library_version": "1.9.1",
+  "target": "cible_debit_echo_t_plus_1_mbps",
+  "target_description": "Echo throughput of the next window, in Mbit/s (not a percentage, not a saturation probability)",
+  "n_features": 18,
+  "hyperparameters": {
+    "n_estimators": 100,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "random_state": 42
+  },
+  "features": [
+    "debit_offert_mbps",
+    "debit_offert_mbps_moins_1",
+    "debit_offert_mbps_moins_2",
+    "debit_echo_mbps",
+    "debit_echo_mbps_moins_1",
+    "debit_echo_mbps_moins_2",
+    "rtt_moyen_ms",
+    "rtt_moyen_ms_moins_1",
+    "rtt_moyen_ms_moins_2",
+    "rtt_p95_ms",
+    "rtt_p95_ms_moins_1",
+    "rtt_p95_ms_moins_2",
+    "perte_echo_pct",
+    "perte_echo_pct_moins_1",
+    "perte_echo_pct_moins_2",
+    "flux_udp",
+    "flux_udp_moins_1",
+    "flux_udp_moins_2"
+  ],
+  "scores": {
+    "entrainement": {"n": 84, "rf_mae": 0.3079, "rf_rmse": 0.4205, "baseline_mae": 0.5687, "note": "in-sample"},
+    "validation":   {"n": 21, "rf_mae": 0.6454, "rf_rmse": 0.8485, "baseline_mae": 0.2898},
+    "test":         {"n": 21, "rf_mae": 0.8090, "rf_rmse": 1.1198, "baseline_mae": 0.4681}
+  },
+  "known_limitation": "The Random Forest does not beat the trivial persistence baseline on validation or test. Shown honestly in the dashboard.",
+  "source": "Binome 3 results file (models/resultats_generale.txt)",
+  "authored_by": "Person 3, from Binome 3's results file"
+}

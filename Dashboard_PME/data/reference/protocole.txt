@@ -1,0 +1,8 @@
+Système mesuré : Windows-11-10.0.26200-SP0
+Python : 3.14.7
+Topologie : client et serveur UDP sur 127.0.0.1
+Plafond configuré : 4 Mbit/s
+File d'attente : 32 paquets
+Sessions : 6, cycles par session : 2, bloc : 4
+Émission par fenêtre : 1 s, délai de réception supplémentaire : 0,25 s
+Graines : 42 à 47
